@@ -255,6 +255,8 @@ p { margin: 0; text-wrap: pretty; }
 .figs.three { --cols: 3; }
 @media (max-width: 760px) { .figs.two, .figs.three { --cols: 1; } }
 @media (min-width: 761px) and (max-width: 1000px) { .figs.three { --cols: 2; } }
+/* Two figures whose columns are sized by image aspect ratio, so both plates end up the same height. */
+@media (min-width: 761px) { .figs.pair { grid-template-columns: var(--pair, repeat(2, minmax(0, 1fr))); } }
 
 figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
 .plate {
